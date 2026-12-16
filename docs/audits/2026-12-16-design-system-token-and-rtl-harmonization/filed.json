@@ -6,7 +6,11 @@
     "url": "https://github.com/raouf-b-dev/ecommerce-admin-dashboard/issues/201",
     "title": "Epic: Tailwind v4 OKLCH token SoT, semantic primitives, and RTL readiness"
   },
-  "epicPr": null,
+  "epicPr": {
+    "number": 206,
+    "url": "https://github.com/raouf-b-dev/ecommerce-admin-dashboard/pull/206",
+    "isDraft": true
+  },
   "milestones": [
     {
       "number": 1,
