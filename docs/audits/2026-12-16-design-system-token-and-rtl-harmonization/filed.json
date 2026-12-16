@@ -1,0 +1,70 @@
+{
+  "repo": "raouf-b-dev/ecommerce-admin-dashboard",
+  "epicBranch": "epic/design-system-token-rtl-harmonization",
+  "epic": {
+    "number": 201,
+    "url": "https://github.com/raouf-b-dev/ecommerce-admin-dashboard/issues/201",
+    "title": "Epic: Tailwind v4 OKLCH token SoT, semantic primitives, and RTL readiness"
+  },
+  "epicPr": null,
+  "milestones": [
+    {
+      "number": 1,
+      "title": "Stage 1: Canonical Tailwind v4 and OKLCH token alignment",
+      "url": "https://github.com/raouf-b-dev/ecommerce-admin-dashboard/milestone/1"
+    },
+    {
+      "number": 2,
+      "title": "Stage 2: RTL-safe logical CSS and externalized primitive copy",
+      "url": "https://github.com/raouf-b-dev/ecommerce-admin-dashboard/milestone/2"
+    }
+  ],
+  "children": [
+    {
+      "number": 202,
+      "url": "https://github.com/raouf-b-dev/ecommerce-admin-dashboard/issues/202",
+      "title": "Migrate styling from Tailwind v3 HSL to Tailwind v4 OKLCH token contract",
+      "milestone": "Stage 1: Canonical Tailwind v4 and OKLCH token alignment",
+      "milestoneNumber": 1,
+      "plannedBranch": "refactor/tailwind-v4-oklch-tokens",
+      "blockedBy": [],
+      "auditIds": "EAD-1"
+    },
+    {
+      "number": 203,
+      "url": "https://github.com/raouf-b-dev/ecommerce-admin-dashboard/issues/203",
+      "title": "Decouple StatusBadge into a semantic UI primitive",
+      "milestone": "Stage 1: Canonical Tailwind v4 and OKLCH token alignment",
+      "milestoneNumber": 1,
+      "plannedBranch": "refactor/semantic-status-badge",
+      "blockedBy": [
+        202
+      ],
+      "auditIds": "EAD-2"
+    },
+    {
+      "number": 204,
+      "url": "https://github.com/raouf-b-dev/ecommerce-admin-dashboard/issues/204",
+      "title": "Replace physical directional CSS with logical properties across layout and primitives",
+      "milestone": "Stage 2: RTL-safe logical CSS and externalized primitive copy",
+      "milestoneNumber": 2,
+      "plannedBranch": "fix/rtl-logical-css-properties",
+      "blockedBy": [
+        202
+      ],
+      "auditIds": "EAD-3"
+    },
+    {
+      "number": 205,
+      "url": "https://github.com/raouf-b-dev/ecommerce-admin-dashboard/issues/205",
+      "title": "Externalize hard-coded English copy from shared layout and feedback primitives",
+      "milestone": "Stage 2: RTL-safe logical CSS and externalized primitive copy",
+      "milestoneNumber": 2,
+      "plannedBranch": "refactor/externalize-primitive-copy",
+      "blockedBy": [
+        204
+      ],
+      "auditIds": "EAD-4"
+    }
+  ]
+}
