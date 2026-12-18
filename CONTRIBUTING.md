@@ -17,14 +17,15 @@ Do not push directly to `master` or `develop`. Force-pushes and branch deletion 
 
 ## Local setup
 
-Requires Node.js LTS (see `.nvmrc`, currently 26) and npm 12.2.1 (see npm version policy below).
+Requires Node.js 24 or newer (the supported floor; `.nvmrc`, currently 26, is the recommended version) and npm 12.2.1 (see npm version policy below).
 
 ### Node version policy
 
 - `.nvmrc` is the single source of truth. CI reads it through `actions/setup-node` (`node-version-file`).
-- The Dockerfile build stage pin (`node:<version>-alpine@sha256:...`) and `engines` in `package.json` follow it. `.npmrc` sets `engine-strict=true`, so `npm install` fails on an older Node or npm. npm 12 does not enforce root `engines.node` even with `engine-strict`, so `devEngines.runtime` (`node` `>=26.0.0`) keeps the Node guardrail. It uses `onFail: "warn"`, not `"error"`: Dependabot's vulnerability auditor runs npm on an older Node, and an error there blocks security updates for transitive dependencies. On an older Node, npm prints an `EBADDEVENGINES` warning, and CI fails in the `Check Node floor` step of `.github/actions/setup-node-ci`. Change it together with `engines.node`.
+- The Dockerfile build stage pin (`node:<version>-alpine@sha256:...`) follows it.
+- `engines.node` and `devEngines.runtime` in `package.json` are the supported floor (`>=24.0.0`), which may be older than `.nvmrc` ([ADR-0009](docs/architecture/adr/ADR-0009-node-runtime-floor.md)). `.npmrc` sets `engine-strict=true`, but npm 12 does not enforce root `engines.node` even with it, so `devEngines.runtime` (`onFail: "error"`) is the Node guardrail. Keep the two equal.
 - Dependabot bumps the Docker image within the current major and ignores Node majors.
-- To move to a new LTS major, edit `.nvmrc`, the Dockerfile pin, `engines.node` and `devEngines.runtime` in one PR.
+- To move to a new LTS major, edit `.nvmrc` and the Dockerfile pin in one PR; the floor stays. Raising the floor is a new ADR that supersedes ADR-0009 and changes `engines.node` and `devEngines.runtime` together.
 
 ### npm version policy
 
