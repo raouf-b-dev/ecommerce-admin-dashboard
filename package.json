@@ -52,7 +52,7 @@
     "runtime": {
       "name": "node",
       "version": ">=26.0.0",
-      "onFail": "error"
+      "onFail": "warn"
     },
     "packageManager": {
       "name": "npm",

@@ -27,6 +27,23 @@ runs:
         node-version-file: ${{ inputs.working-directory }}/.nvmrc
         package-manager-cache: false
 
+    # devEngines.runtime only warns (onFail "warn") so Dependabot's vulnerability
+    # auditor, which runs npm on an older Node, can audit this repo. CI keeps
+    # the floor binding here: it fails when .nvmrc resolves below the floor.
+    - name: Check Node floor
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: |
+        node -e '
+          const floor = require("./package.json").devEngines.runtime.version;
+          const want = /^>=(\d+)\.(\d+)\.(\d+)$/.exec(floor)?.slice(1).map(Number);
+          if (!want) throw new Error(`devEngines.runtime.version must look like ">=X.Y.Z", got "${floor}"`);
+          const have = process.versions.node.split(".").map(Number);
+          const cmp = have[0] - want[0] || have[1] - want[1] || have[2] - want[2];
+          if (cmp < 0) throw new Error(`Node ${process.versions.node} is below the devEngines.runtime floor ${floor}`);
+          console.log(`Node ${process.versions.node} meets the devEngines.runtime floor ${floor}`);
+        '
+
     # No Node release bundles npm 12 yet and setup-node has no npm-version
     # input, so install the version pinned in devEngines.packageManager.
     - name: Install pinned npm

@@ -22,7 +22,7 @@ Requires Node.js LTS (see `.nvmrc`, currently 26) and npm 12.2.1 (see npm versio
 ### Node version policy
 
 - `.nvmrc` is the single source of truth. CI reads it through `actions/setup-node` (`node-version-file`).
-- The Dockerfile build stage pin (`node:<version>-alpine@sha256:...`) and `engines` in `package.json` follow it. `.npmrc` sets `engine-strict=true`, so `npm install` fails on an older Node or npm. npm 12 does not enforce root `engines.node` even with `engine-strict`, so `devEngines.runtime` (`node` `>=26.0.0`, `onFail: "error"`) keeps the Node guardrail. Change it together with `engines.node`.
+- The Dockerfile build stage pin (`node:<version>-alpine@sha256:...`) and `engines` in `package.json` follow it. `.npmrc` sets `engine-strict=true`, so `npm install` fails on an older Node or npm. npm 12 does not enforce root `engines.node` even with `engine-strict`, so `devEngines.runtime` (`node` `>=26.0.0`) keeps the Node guardrail. It uses `onFail: "warn"`, not `"error"`: Dependabot's vulnerability auditor runs npm on an older Node, and an error there blocks security updates for transitive dependencies. On an older Node, npm prints an `EBADDEVENGINES` warning, and CI fails in the `Check Node floor` step of `.github/actions/setup-node-ci`. Change it together with `engines.node`.
 - Dependabot bumps the Docker image within the current major and ignores Node majors.
 - To move to a new LTS major, edit `.nvmrc`, the Dockerfile pin, `engines.node` and `devEngines.runtime` in one PR.
 
