@@ -6,7 +6,9 @@
 FROM --platform=$BUILDPLATFORM node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build
 WORKDIR /app
 
-COPY package.json package-lock.json ./
+# git fetches the agent kit, a dev dependency pinned to a tag (.npmrc allow-git=root).
+RUN apk add --no-cache git
+COPY package.json package-lock.json .npmrc ./
 # No Node release bundles npm 12 yet: install the npm pinned in package.json
 # devEngines.packageManager (the single source) before any npm command.
 RUN npm install --global "npm@$(node -p "require('./package.json').devEngines.packageManager.version")"
