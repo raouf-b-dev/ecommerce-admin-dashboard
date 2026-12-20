@@ -17,7 +17,7 @@ import {
 } from '@/components/ui/table';
 import { TablePagination } from '@/components/ui/table-pagination';
 import { TableEmptyState } from '@/components/feedback/table-empty-state';
-import { StatusBadge } from '@/components/ui/status-badge';
+import { UserStatusBadge } from '@/features/users/components/user-status-badge';
 import { formatDateTime, formatOptionalText } from '@/lib/format';
 import {
   formatUserRole,
@@ -81,7 +81,7 @@ export function UsersTable({
       accessorKey: 'isActive',
       header: 'Status',
       cell: ({ row }) => (
-        <StatusBadge variant="user" isActive={row.original.isActive} />
+        <UserStatusBadge isActive={row.original.isActive} />
       ),
     },
     {

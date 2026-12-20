@@ -12,7 +12,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { StatusBadge } from '@/components/ui/status-badge';
+import { ProductStatusBadge } from '@/features/products/components/product-status-badge';
 import { DeleteProductDialog } from '@/features/products/components/delete-product-dialog';
 import { ProductForm } from '@/features/products/components/product-form';
 import { ProductStatusActions } from '@/features/products/components/product-status-actions';
@@ -155,7 +155,7 @@ function ProductEditPage() {
               <h1 className="text-2xl font-bold tracking-tight text-foreground">
                 Edit product
               </h1>
-              <StatusBadge variant="product" isActive={product.isActive} />
+              <ProductStatusBadge isActive={product.isActive} />
               {product.sku ? (
                 <span className="inline-flex items-center rounded-md border border-border bg-muted/60 px-2 py-0.5 font-mono text-xs text-muted-foreground">
                   {product.sku}
@@ -239,7 +239,7 @@ function ProductEditPage() {
               <CardContent className="space-y-3.5">
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-muted-foreground">Current visibility</span>
-                  <StatusBadge variant="product" isActive={product.isActive} />
+                  <ProductStatusBadge isActive={product.isActive} />
                 </div>
                 <ProductStatusActions
                   isActive={product.isActive}

@@ -11,7 +11,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { StatusBadge } from '@/components/ui/status-badge';
+import { UserStatusBadge } from '@/features/users/components/user-status-badge';
 import { UserAvatar } from '@/features/users/components/user-avatar';
 import {
   UserEditForm,
@@ -166,7 +166,7 @@ function UserDetailPage() {
                 <h1 className="text-2xl font-bold tracking-tight text-foreground">
                   {userDisplayName(user)}
                 </h1>
-                <StatusBadge variant="user" isActive={user.isActive} />
+                <UserStatusBadge isActive={user.isActive} />
                 <span className="inline-flex items-center rounded-full border border-border bg-secondary/80 px-2.5 py-0.5 text-xs font-semibold text-secondary-foreground">
                   {formatUserRole(user.roleCode, roleName)}
                 </span>

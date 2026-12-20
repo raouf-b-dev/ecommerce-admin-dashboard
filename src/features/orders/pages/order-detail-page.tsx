@@ -26,7 +26,7 @@ import {
 } from '@/lib/api/parse-api-error';
 import { formatDateTime, formatMoney, formatOptionalText } from '@/lib/format';
 import { QueryLoading } from '@/components/feedback/query-state';
-import { StatusBadge } from '@/components/ui/status-badge';
+import { OrderStatusBadge } from '@/features/orders/components/order-status-badge';
 import { ProductNameCell } from '@/components/media/product-name-cell';
 
 const CONFLICT_MESSAGE =
@@ -197,7 +197,7 @@ function OrderDetailPage() {
             <CardContent className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-muted-foreground">Status</span>
-                <StatusBadge variant="order" status={order.status} />
+                <OrderStatusBadge status={order.status} />
               </div>
               <div className="flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">Created</span>
