@@ -19,6 +19,7 @@ Do **not** keep an endpoint inventory here. Added, removed, or renamed API route
 | Item | Typical local value |
 | :--- | :------------------ |
 | API origin | `VITE_API_BASE_URL` (default intent `http://localhost:3000`; use the API `PORT` when remapped). A production build without it fails at startup. The Docker image is built without it: `API_BASE_URL` is required at container start and rendered into `/config.js`, which takes precedence. |
+| Error tracking | Off unless a DSN is set: `SENTRY_DSN`, `SENTRY_ENVIRONMENT`, `SENTRY_RELEASE` at container start (rendered into `/config.js`), or `VITE_SENTRY_DSN`, `VITE_SENTRY_ENVIRONMENT`, `VITE_SENTRY_RELEASE` at build time. The runtime values win. |
 | Versioned API | Confirm versioning scheme in OpenAPI |
 | Health | Confirm health routes in OpenAPI |
 

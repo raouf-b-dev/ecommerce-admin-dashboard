@@ -2,8 +2,13 @@ import { parseHttpUrl } from '@/lib/url';
 
 declare global {
   interface Window {
-    /** Set by /config.js; the Docker image renders it from API_BASE_URL. */
-    __APP_CONFIG__?: { apiBaseUrl?: string };
+    /** Set by /config.js; the Docker image renders it from its environment. */
+    __APP_CONFIG__?: {
+      apiBaseUrl?: string;
+      sentryDsn?: string;
+      sentryEnvironment?: string;
+      sentryRelease?: string;
+    };
   }
 }
 
