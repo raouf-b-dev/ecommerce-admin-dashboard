@@ -155,7 +155,7 @@ function AdjustStockDialogBody({
                 <FormLabel>Type</FormLabel>
                 <FormControl>
                   <select
-                    className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
                     {...field}
                   >
                     {ADJUST_STOCK_TYPE_OPTIONS.map((option) => (

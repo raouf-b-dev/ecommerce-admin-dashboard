@@ -87,7 +87,7 @@ export function SegmentedControl<T extends string | number>({
               'rounded-md font-medium transition-all duration-150',
               size === 'sm' ? 'px-2.5 py-1 text-xs' : 'px-3 py-1.5 text-sm',
               isSelected
-                ? 'bg-background text-foreground shadow-sm'
+                ? 'bg-background text-foreground shadow-xs'
                 : 'hover:text-foreground hover:bg-background/40',
             )}
           >

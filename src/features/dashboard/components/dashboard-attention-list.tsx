@@ -23,7 +23,7 @@ export function DashboardAttentionList({ items }: Props) {
         <li key={item.status}>
           <Link
             to={`/orders?status=${encodeURIComponent(item.status)}`}
-            className="inline-flex items-center gap-2 rounded-lg border border-border/80 bg-card px-3 py-1.5 text-sm font-medium shadow-sm transition-all hover:bg-muted hover:border-border"
+            className="inline-flex items-center gap-2 rounded-lg border border-border/80 bg-card px-3 py-1.5 text-sm font-medium shadow-xs transition-all hover:bg-muted hover:border-border"
           >
             <span
               className={cn(
