@@ -72,6 +72,56 @@ describe('SegmentedControl', () => {
     expect(handleChange).toHaveBeenCalledWith(90);
   });
 
+  it('reverses ArrowLeft and ArrowRight under dir="rtl"', async () => {
+    const user = userEvent.setup();
+    const handleChange = vi.fn();
+
+    render(
+      <div dir="rtl">
+        <SegmentedControl
+          options={options}
+          value={7}
+          onChange={handleChange}
+          ariaLabel="Period"
+        />
+      </div>,
+    );
+
+    screen.getByRole('radio', { name: '7 days' }).focus();
+    await user.keyboard('{ArrowLeft}');
+    expect(handleChange).toHaveBeenLastCalledWith(30);
+    expect(screen.getByRole('radio', { name: '30 days' })).toHaveFocus();
+
+    await user.keyboard('{ArrowRight}');
+    expect(handleChange).toHaveBeenLastCalledWith(7);
+
+    // ArrowRight steps backwards, so it wraps from the first option to the last.
+    await user.keyboard('{ArrowRight}');
+    expect(handleChange).toHaveBeenLastCalledWith(90);
+  });
+
+  it('keeps ArrowDown and ArrowUp as next and previous under dir="rtl"', async () => {
+    const user = userEvent.setup();
+    const handleChange = vi.fn();
+
+    render(
+      <div dir="rtl">
+        <SegmentedControl
+          options={options}
+          value={30}
+          onChange={handleChange}
+          ariaLabel="Period"
+        />
+      </div>,
+    );
+
+    screen.getByRole('radio', { name: '30 days' }).focus();
+    await user.keyboard('{ArrowDown}');
+    expect(handleChange).toHaveBeenLastCalledWith(90);
+    await user.keyboard('{ArrowUp}');
+    expect(handleChange).toHaveBeenLastCalledWith(30);
+  });
+
   it('names an icon-only option from its ariaLabel', () => {
     render(
       <SegmentedControl

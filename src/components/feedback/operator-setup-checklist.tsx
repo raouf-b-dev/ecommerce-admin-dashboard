@@ -12,7 +12,7 @@ export function OperatorSetupChecklist({
   heading = 'First-time operator setup',
 }: OperatorSetupChecklistProps) {
   return (
-    <div className="mx-auto max-w-lg py-4 text-left">
+    <div className="mx-auto max-w-lg py-4 text-start">
       <h3 className="mb-3 text-sm font-semibold text-foreground">{heading}</h3>
       <ol className="space-y-3">
         {steps.map((step, index) => (

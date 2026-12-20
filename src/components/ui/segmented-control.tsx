@@ -24,6 +24,11 @@ type SegmentedControlProps<T extends string | number> = {
   ariaLabel: string;
 };
 
+/** Reads the nearest `dir` attribute, so keyboard stepping follows the page direction. */
+function isRightToLeft(element: HTMLElement): boolean {
+  return element.closest('[dir]')?.getAttribute('dir') === 'rtl';
+}
+
 export function SegmentedControl<T extends string | number>({
   options,
   value,
@@ -36,11 +41,15 @@ export function SegmentedControl<T extends string | number>({
 
   function handleKeyDown(e: KeyboardEvent<HTMLButtonElement>, index: number) {
     let nextIndex = index;
+    // In right-to-left text the visual order flips, so ArrowLeft moves forward.
+    const rtl = isRightToLeft(e.currentTarget);
+    const forwardKey = rtl ? 'ArrowLeft' : 'ArrowRight';
+    const backwardKey = rtl ? 'ArrowRight' : 'ArrowLeft';
 
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+    if (e.key === forwardKey || e.key === 'ArrowDown') {
       e.preventDefault();
       nextIndex = (index + 1) % options.length;
-    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+    } else if (e.key === backwardKey || e.key === 'ArrowUp') {
       e.preventDefault();
       nextIndex = (index - 1 + options.length) % options.length;
     } else if (e.key === 'Home') {

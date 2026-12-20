@@ -45,7 +45,7 @@ export function AppSidebar({ className, onNavigate }: AppSidebarProps) {
   return (
     <aside
       className={cn(
-        'flex h-full flex-col border-r bg-card/60 px-4 py-6',
+        'flex h-full flex-col border-e bg-card/60 px-4 py-6',
         className,
       )}
     >
