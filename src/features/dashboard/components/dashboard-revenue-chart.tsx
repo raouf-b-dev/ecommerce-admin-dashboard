@@ -34,18 +34,18 @@ export const METRIC_OPTIONS = [
   { value: 'capturedCount' as const, label: 'Captured payments' },
 ];
 
-const AXIS_TICK = { fontSize: 12, fill: 'hsl(var(--muted-foreground))' };
+const AXIS_TICK = { fontSize: 12, fill: 'var(--muted-foreground)' };
 
 const TOOLTIP_CONTENT_STYLE = {
-  backgroundColor: 'hsl(var(--popover))',
-  borderColor: 'hsl(var(--border))',
+  backgroundColor: 'var(--popover)',
+  borderColor: 'var(--border)',
   borderRadius: 'var(--radius)',
-  color: 'hsl(var(--popover-foreground))',
+  color: 'var(--popover-foreground)',
   fontSize: 12,
 };
 
 const TOOLTIP_LABEL_STYLE = {
-  color: 'hsl(var(--popover-foreground))',
+  color: 'var(--popover-foreground)',
   fontWeight: 500,
 };
 
@@ -126,12 +126,12 @@ export function DashboardRevenueChart({
                 <linearGradient id="chartMetricGradient" x1="0" y1="0" x2="0" y2="1">
                   <stop
                     offset="5%"
-                    stopColor="hsl(var(--primary))"
+                    stopColor="var(--primary)"
                     stopOpacity={0.25}
                   />
                   <stop
                     offset="95%"
-                    stopColor="hsl(var(--primary))"
+                    stopColor="var(--primary)"
                     stopOpacity={0.0}
                   />
                 </linearGradient>
@@ -140,11 +140,11 @@ export function DashboardRevenueChart({
               <XAxis
                 dataKey="label"
                 tick={AXIS_TICK}
-                stroke="hsl(var(--border))"
+                stroke="var(--border)"
               />
               <YAxis
                 tick={AXIS_TICK}
-                stroke="hsl(var(--border))"
+                stroke="var(--border)"
                 width={isCountMetric ? 40 : 64}
                 tickFormatter={(value: number) =>
                   isCountMetric
@@ -155,7 +155,7 @@ export function DashboardRevenueChart({
               <Tooltip
                 contentStyle={TOOLTIP_CONTENT_STYLE}
                 labelStyle={TOOLTIP_LABEL_STYLE}
-                cursor={{ stroke: 'hsl(var(--border))' }}
+                cursor={{ stroke: 'var(--border)' }}
                 formatter={(value: number) => [
                   isCountMetric
                     ? String(value)
@@ -167,7 +167,7 @@ export function DashboardRevenueChart({
               <Area
                 type="monotone"
                 dataKey={metric}
-                stroke="hsl(var(--primary))"
+                stroke="var(--primary)"
                 fill="url(#chartMetricGradient)"
                 strokeWidth={2}
               />
