@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { failureExcerpt, selectVitestCommands } from './agent-output.mjs';
+import { failureExcerpt } from '@raouf-b-dev/agent-kit/output';
+import { selectVitestCommands } from './agent-plan.mjs';
 
 describe('admin planner', () => {
   it('does not run format or the architecture suite', () => {
