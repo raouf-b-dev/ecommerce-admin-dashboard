@@ -1,12 +1,12 @@
 # ecommerce-admin-dashboard
 
-Operator SPA for `ecommerce-store-api`. Vite, React 19, TypeScript (strict), React Router data router, TanStack Query and Table, React Hook Form + Zod, Tailwind + shadcn-style primitives, `openapi-fetch` client. Vitest + Testing Library, Playwright. Node.js LTS (see `.nvmrc`, currently 26). npm is pinned to 12.2.1 through `devEngines.packageManager` in `package.json` because no Node release bundles npm 12 yet; another npm version fails with `EBADDEVENGINES`, so run `npm install -g npm@12.2.1` first. Never use abbreviated or unknown npm flags (npm 12 rejects them).
+Operator SPA for `ecommerce-store-api`. Vite, React 19, TypeScript (strict), React Router data router, TanStack Query and Table, React Hook Form + Zod, Tailwind + shadcn-style primitives, `openapi-fetch` client. Vitest + Testing Library, Playwright. Node.js 24 or newer (recommended: `.nvmrc`, currently 26). npm is pinned to 12.2.1 through `devEngines.packageManager` in `package.json` because no Node release bundles npm 12 yet; another npm version fails with `EBADDEVENGINES`, so run `npm install -g npm@12.2.1` first. Never use abbreviated or unknown npm flags (npm 12 rejects them).
 
-## Checks
+## Verify
 
 `npm run verify` is the pre-PR command in your terminal (lint, typecheck, unit tests, and build). Do not run it in this chat. Do not run `test:e2e` or a build here either. The log stays in the transcript and every later step re-reads it.
 
-In this chat a passing command is one line. A failing command is the error block only. While iterating: `node scripts/agent-run.mjs -- npx vitest run <path> --reporter=minimal`. Once before you stop: `npm run check:agent`. It covers uncommitted files and commits on this branch since `develop`. A docs-only diff skips the suite. Playwright (`npm run test:e2e`) needs a seeded live API: run it only when the user asks, and only for the critical path, keyboard, or a11y behavior.
+In this chat a passing command is one line. A failing command is the error block only. While iterating: `npx agent-run -- npx vitest run <path> --reporter=minimal`. Once before you stop: `npm run check:agent`. It covers uncommitted files and commits on this branch since `develop`. A docs-only diff skips the suite. Playwright (`npm run test:e2e`) needs a seeded live API: run it only when the user asks, and only for the critical path, keyboard, or a11y behavior.
 
 `agent-check: ok` means those commands ran and passed. `agent-check: skipped` means nothing was proven (clean tree, or a wide diff). Do not run `npm test`, `npm run verify`, `test:e2e`, or a build directly.
 
