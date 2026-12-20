@@ -28,7 +28,7 @@ export function MobileNav() {
         </Button>
       </SheetTrigger>
       <SheetContent
-        side="left"
+        side="start"
         className="w-[260px] p-0"
         onCloseAutoFocus={(event) => {
           // Controlled sheets can fail to restore focus to the trigger in

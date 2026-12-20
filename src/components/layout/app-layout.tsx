@@ -27,7 +27,7 @@ export function AppLayout() {
     <div className="grid h-screen overflow-hidden grid-cols-1 lg:grid-cols-[260px_1fr]">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:outline-hidden focus:ring-2 focus:ring-ring"
+        className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:outline-hidden focus:ring-2 focus:ring-ring"
       >
         Skip to main content
       </a>

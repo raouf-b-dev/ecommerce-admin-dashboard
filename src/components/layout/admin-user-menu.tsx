@@ -48,7 +48,7 @@ export function AdminUserMenu({ defaultOpen }: AdminUserMenuProps = {}) {
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="group flex cursor-pointer items-center gap-2.5 rounded-full border border-border/80 bg-background/80 py-1 pl-1 pr-3 shadow-xs transition-all hover:border-border hover:bg-accent/50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+          className="group flex cursor-pointer items-center gap-2.5 rounded-full border border-border/80 bg-background/80 py-1 ps-1 pe-3 shadow-xs transition-all hover:border-border hover:bg-accent/50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span className="sr-only">
             Operator account menu for {session.email}
@@ -61,7 +61,7 @@ export function AdminUserMenu({ defaultOpen }: AdminUserMenuProps = {}) {
           </span>
           <div
             aria-hidden="true"
-            className="hidden flex-col items-start text-left sm:flex"
+            className="hidden flex-col items-start text-start sm:flex"
           >
             <span className="max-w-[140px] truncate text-xs font-medium text-foreground">
               {session.email}
