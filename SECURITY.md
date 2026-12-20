@@ -28,6 +28,7 @@ Security baseline for this admin SPA. The API remains the authority for authn/au
 ## Dependencies and supply chain
 
 - Keep dependencies updated. CI blocks on `npm audit --omit=dev --audit-level=high`. Dependabot opens weekly grouped PRs for npm and GitHub Actions (see [`.github/dependabot.yml`](.github/dependabot.yml)).
+- CodeQL scans the TypeScript sources and the workflows on pushes and PRs into `master` and `develop`, and weekly ([`.github/workflows/codeql.yml`](.github/workflows/codeql.yml)). Findings show under Security > Code scanning; no required check depends on it.
 - Prefer an OpenAPI-generated client so request shapes stay aligned with the server.
 
 ## Reporting a vulnerability
