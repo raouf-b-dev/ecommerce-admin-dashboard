@@ -11,7 +11,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { StatusBadge } from '@/components/ui/status-badge';
+import { StockStatusBadge } from '@/features/inventory/components/stock-status-badge';
 import { AdjustStockDialog } from '@/features/inventory/components/adjust-stock-dialog';
 import {
   useAdjustStock,
@@ -152,8 +152,7 @@ function InventoryDetailPage() {
               <h1 className="text-2xl font-bold tracking-tight text-foreground">
                 {item.productTitle}
               </h1>
-              <StatusBadge
-                variant="inventory"
+              <StockStatusBadge
                 availableQuantity={item.availableQuantity}
                 lowStockThreshold={defaultThreshold}
               />

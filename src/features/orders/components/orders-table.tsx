@@ -19,7 +19,7 @@ import {
 import { TablePagination } from '@/components/ui/table-pagination';
 import { TableEmptyState } from '@/components/feedback/table-empty-state';
 import { formatDateTime, formatMoney, formatOptionalText } from '@/lib/format';
-import { StatusBadge } from '@/components/ui/status-badge';
+import { OrderStatusBadge } from '@/features/orders/components/order-status-badge';
 import type {
   ListOrdersQuery,
   OrderListFilters,
@@ -77,9 +77,8 @@ export function OrdersTable({
           accessorKey: 'status',
           header: 'Status',
           cell: ({ row }) => (
-            <StatusBadge
+            <OrderStatusBadge
               className="shrink-0"
-              variant="order"
               status={row.original.status}
             />
           ),

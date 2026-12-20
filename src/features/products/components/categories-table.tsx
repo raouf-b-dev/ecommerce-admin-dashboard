@@ -8,7 +8,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { StatusBadge } from '@/components/ui/status-badge';
+import { ProductStatusBadge } from '@/features/products/components/product-status-badge';
 import {
   CreateCategoryDialog,
   toCreateCategoryDto,
@@ -137,9 +137,8 @@ export function CategoriesTable() {
                     {category.productCount}
                   </TableCell>
                   <TableCell>
-                    <StatusBadge
+                    <ProductStatusBadge
                       className="shrink-0 whitespace-nowrap"
-                      variant="product"
                       isActive={category.isActive}
                     />
                   </TableCell>

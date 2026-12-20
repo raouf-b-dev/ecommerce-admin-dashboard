@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { StatusBadge } from '@/components/ui/status-badge';
+import { StockStatusBadge } from '@/features/inventory/components/stock-status-badge';
 import { resolveInventorySeverity } from '@/lib/status';
 import type { InventoryAlertItemDto } from '@/features/dashboard/types';
 import { cn } from '@/lib/utils';
@@ -44,8 +44,7 @@ export function DashboardLowStockList({ items, totalAtRisk }: Props) {
               </div>
 
               <div className="flex shrink-0 items-center gap-2">
-                <StatusBadge
-                  variant="inventory"
+                <StockStatusBadge
                   availableQuantity={item.availableQuantity}
                   lowStockThreshold={item.lowStockThreshold}
                 />

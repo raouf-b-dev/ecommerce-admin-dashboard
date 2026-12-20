@@ -19,7 +19,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { StatusBadge } from '@/components/ui/status-badge';
+import { OrderStatusBadge } from '@/features/orders/components/order-status-badge';
 import { useOrdersListQuery } from '@/features/orders/hooks/use-orders';
 import { formatDateTime, formatMoney } from '@/lib/format';
 
@@ -90,7 +90,7 @@ export function UserOrderHistory({ userId }: UserOrderHistoryProps) {
                         </Link>
                       </TableCell>
                       <TableCell>
-                        <StatusBadge variant="order" status={order.status} />
+                        <OrderStatusBadge status={order.status} />
                       </TableCell>
                       <TableCell className="text-muted-foreground">
                         {formatDateTime(order.createdAt)}
