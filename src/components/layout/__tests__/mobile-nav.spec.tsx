@@ -49,4 +49,21 @@ describe('MobileNav', () => {
     const trigger = screen.getByRole('button', { name: 'Open navigation menu' });
     expect(trigger).toHaveClass('lg:hidden');
   });
+
+  it('uses overridden labels for the trigger and the sheet title', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <MemoryRouter>
+        <MobileNav
+          labels={{ openMenu: 'Ouvrir le menu', menuTitle: 'Menu principal' }}
+        />
+      </MemoryRouter>,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Ouvrir le menu' }));
+    expect(
+      screen.getByRole('dialog', { name: 'Menu principal' }),
+    ).toBeInTheDocument();
+  });
 });

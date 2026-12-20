@@ -121,4 +121,39 @@ describe('AdminUserMenu', () => {
 
     expect(mockLogout).toHaveBeenCalledTimes(1);
   });
+
+  it('uses overridden labels for the trigger and menu items', () => {
+    render(
+      <ThemeProvider>
+        <MemoryRouter>
+          <AdminUserMenu
+            defaultOpen
+            labels={{
+              accountMenuFor: (email) => `Compte ${email}`,
+              rolesAndPermissions: 'Roles et droits',
+              changePassword: 'Changer le mot de passe',
+              logOut: 'Se deconnecter',
+            }}
+          />
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+
+    // The open menu hides its trigger from the accessibility tree.
+    expect(
+      screen.getByRole('button', {
+        name: 'Compte superadmin@store.local',
+        hidden: true,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('menuitem', { name: 'Roles et droits' }),
+    ).toHaveAttribute('href', '/settings/roles');
+    expect(
+      screen.getByRole('menuitem', { name: 'Changer le mot de passe' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('menuitem', { name: /se deconnecter/i }),
+    ).toBeInTheDocument();
+  });
 });
