@@ -4,7 +4,18 @@ import { navigation, type NavItem } from '@/app/navigation';
 import { filterNavigation } from '@/lib/auth/permissions';
 import { useAuth } from '@/lib/auth/auth-context';
 
+export type AppSidebarLabels = {
+  product: string;
+  title: string;
+};
+
+export const DEFAULT_APP_SIDEBAR_LABELS: AppSidebarLabels = {
+  product: 'Ecommerce Admin',
+  title: 'Control Center',
+};
+
 type AppSidebarProps = {
+  labels?: Partial<AppSidebarLabels>;
   className?: string;
   onNavigate?: () => void;
 };
@@ -33,7 +44,12 @@ function findActiveTarget(
   return active;
 }
 
-export function AppSidebar({ className, onNavigate }: AppSidebarProps) {
+export function AppSidebar({
+  className,
+  onNavigate,
+  labels,
+}: AppSidebarProps) {
+  const text = { ...DEFAULT_APP_SIDEBAR_LABELS, ...labels };
   const { session } = useAuth();
   const { pathname } = useLocation();
   const navItems = filterNavigation(
@@ -51,9 +67,9 @@ export function AppSidebar({ className, onNavigate }: AppSidebarProps) {
     >
       <div className="mb-8">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-          Ecommerce Admin
+          {text.product}
         </p>
-        <p className="mt-2 text-2xl font-semibold">Control Center</p>
+        <p className="mt-2 text-2xl font-semibold">{text.title}</p>
       </div>
 
       <nav className="space-y-2" aria-label="Admin">

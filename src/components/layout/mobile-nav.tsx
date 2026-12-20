@@ -9,7 +9,22 @@ import {
 } from '@/components/ui/sheet';
 import { AppSidebar } from '@/components/layout/app-sidebar';
 
-export function MobileNav() {
+export type MobileNavLabels = {
+  openMenu: string;
+  menuTitle: string;
+};
+
+export const DEFAULT_MOBILE_NAV_LABELS: MobileNavLabels = {
+  openMenu: 'Open navigation menu',
+  menuTitle: 'Navigation Menu',
+};
+
+type MobileNavProps = {
+  labels?: Partial<MobileNavLabels>;
+};
+
+export function MobileNav({ labels }: MobileNavProps = {}) {
+  const text = { ...DEFAULT_MOBILE_NAV_LABELS, ...labels };
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -22,7 +37,7 @@ export function MobileNav() {
           size="sm"
           type="button"
           className="lg:hidden"
-          aria-label="Open navigation menu"
+          aria-label={text.openMenu}
         >
           <Menu className="h-4 w-4" aria-hidden="true" />
         </Button>
@@ -37,7 +52,7 @@ export function MobileNav() {
           triggerRef.current?.focus();
         }}
       >
-        <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
+        <SheetTitle className="sr-only">{text.menuTitle}</SheetTitle>
         <AppSidebar onNavigate={() => setOpen(false)} />
       </SheetContent>
     </Sheet>

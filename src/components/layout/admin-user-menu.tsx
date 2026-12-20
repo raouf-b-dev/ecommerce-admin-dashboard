@@ -12,13 +12,34 @@ import {
 import { ThemeToggle } from '@/components/theme/theme-toggle';
 import { useAuth } from '@/lib/auth/auth-context';
 
+export type AdminUserMenuLabels = {
+  accountMenuFor: (email: string) => string;
+  defaultRole: string;
+  rolesAndPermissions: string;
+  changePassword: string;
+  logOut: string;
+};
+
+export const DEFAULT_ADMIN_USER_MENU_LABELS: AdminUserMenuLabels = {
+  accountMenuFor: (email) => `Operator account menu for ${email}`,
+  defaultRole: 'OPERATOR',
+  rolesAndPermissions: 'Roles & Permissions',
+  changePassword: 'Change Password',
+  logOut: 'Log out',
+};
+
 type AdminUserMenuProps = {
   defaultOpen?: boolean;
+  labels?: Partial<AdminUserMenuLabels>;
 };
 
 const rolesNavItem = navigation.find((item) => item.to === '/settings/roles');
 
-export function AdminUserMenu({ defaultOpen }: AdminUserMenuProps = {}) {
+export function AdminUserMenu({
+  defaultOpen,
+  labels,
+}: AdminUserMenuProps = {}) {
+  const text = { ...DEFAULT_ADMIN_USER_MENU_LABELS, ...labels };
   const { session, logout, hasPermission } = useAuth();
   const navigate = useNavigate();
 
@@ -41,7 +62,7 @@ export function AdminUserMenu({ defaultOpen }: AdminUserMenuProps = {}) {
     ? session.email.slice(0, 2).toUpperCase()
     : 'OP';
 
-  const roleLabel = session.role ? session.role.replace(/_/g, ' ') : 'OPERATOR';
+  const roleLabel = session.role ? session.role.replace(/_/g, ' ') : text.defaultRole;
 
   return (
     <DropdownMenu defaultOpen={defaultOpen}>
@@ -51,7 +72,7 @@ export function AdminUserMenu({ defaultOpen }: AdminUserMenuProps = {}) {
           className="group flex cursor-pointer items-center gap-2.5 rounded-full border border-border/80 bg-background/80 py-1 ps-1 pe-3 shadow-xs transition-all hover:border-border hover:bg-accent/50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span className="sr-only">
-            Operator account menu for {session.email}
+            {text.accountMenuFor(session.email)}
           </span>
           <span
             aria-hidden="true"
@@ -115,7 +136,7 @@ export function AdminUserMenu({ defaultOpen }: AdminUserMenuProps = {}) {
                 className="size-4 text-muted-foreground"
                 aria-hidden="true"
               />
-              <span className="font-medium">Roles & Permissions</span>
+              <span className="font-medium">{text.rolesAndPermissions}</span>
             </Link>
           </DropdownMenuItem>
         ) : null}
@@ -130,7 +151,7 @@ export function AdminUserMenu({ defaultOpen }: AdminUserMenuProps = {}) {
                 className="size-4 text-muted-foreground"
                 aria-hidden="true"
               />
-              <span className="font-medium">Change Password</span>
+              <span className="font-medium">{text.changePassword}</span>
             </Link>
           </DropdownMenuItem>
         ) : null}
@@ -156,7 +177,7 @@ export function AdminUserMenu({ defaultOpen }: AdminUserMenuProps = {}) {
           className="cursor-pointer gap-2.5 rounded-lg px-2 py-2 text-sm transition-colors"
         >
           <LogOut className="size-4" aria-hidden="true" />
-          <span className="font-medium">Log out</span>
+          <span className="font-medium">{text.logOut}</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

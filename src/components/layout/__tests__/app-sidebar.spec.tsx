@@ -121,4 +121,23 @@ describe('AppSidebar', () => {
     await user.tab();
     expect(screen.getByRole('link', { name: 'Products' })).toHaveFocus();
   });
+
+  it('shows default brand copy and accepts overrides', () => {
+    const { rerender } = render(
+      <MemoryRouter initialEntries={['/']}>
+        <AppSidebar />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText('Ecommerce Admin')).toBeInTheDocument();
+    expect(screen.getByText('Control Center')).toBeInTheDocument();
+
+    rerender(
+      <MemoryRouter initialEntries={['/']}>
+        <AppSidebar labels={{ product: 'Boutique', title: 'Centre de controle' }} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText('Boutique')).toBeInTheDocument();
+    expect(screen.getByText('Centre de controle')).toBeInTheDocument();
+    expect(screen.queryByText('Control Center')).not.toBeInTheDocument();
+  });
 });
