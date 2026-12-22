@@ -133,7 +133,7 @@ npm run build
 npm run test:e2e    # live API; see e2e/README.md
 ```
 
-PR CI runs lint, typecheck, unit tests, build, and `npm audit`. Playwright runs on PRs into `main`/`master` and on `workflow_dispatch`. Push to those branches and feature PRs into `develop` skip Playwright.
+PR CI runs one Verify job (lint, typecheck, unit tests, build) and Dependency Review; docs-only PRs run only the prose lint. Playwright runs on PRs into `main`/`master` and on `workflow_dispatch`. Push to those branches and feature PRs into `develop` skip Playwright. The full `npm audit` runs weekly and on PRs into `master`.
 
 ## Stack
 

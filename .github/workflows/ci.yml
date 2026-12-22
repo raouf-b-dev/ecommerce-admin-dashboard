@@ -1,110 +1,125 @@
 name: CI
 
+# Cost-bounded CI. One Verify job runs lint, typecheck, unit tests and the build
+# in order, so setup runs once and an early failure skips the rest. Docs-only
+# PRs only run the ASCII prose lint inside Verify (no install), so every job
+# still reports and required checks never wait. Playwright and Docker Validate
+# run on release PRs into master, on demand, and Docker Validate also when a PR
+# changes the image inputs. The full npm audit lives in dependency-audit.yml.
+
 on:
-  push:
-    branches:
-      - master
-      - develop
-    tags: ['v*.*.*']
   pull_request:
+    branches: [master, main, develop, 'epic/**']
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [master]
+    tags: ['v*.*.*']
   workflow_dispatch:
+    inputs:
+      run_e2e:
+        description: 'Playwright (seeded API)'
+        type: boolean
+        default: false
+      run_docker_validate:
+        description: 'Docker Validate (amd64 + arm64)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  lint:
-    name: Code Quality
-    runs-on: ubuntu-latest
+  verify:
+    name: Verify
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    outputs:
+      code: ${{ steps.changes.outputs.code }}
+      docker: ${{ steps.changes.outputs.docker }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # The PR merge commit plus its parents, to list the files it changes.
+          fetch-depth: 2
+
+      # code=false only for docs-only PRs (see the action for the rule).
+      - name: Classify changes
+        id: changes
+        uses: ./.github/actions/classify-changes
+
+      # Docs-only PRs: the ASCII prose lint has no dependencies, so no install.
+      - name: Setup Node (docs only)
+        if: steps.changes.outputs.code == 'false'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Lint ASCII prose (docs only)
+        if: steps.changes.outputs.code == 'false'
+        run: node scripts/lint-ascii-prose.cjs
 
       - name: Setup Node and install
+        if: steps.changes.outputs.code == 'true'
         uses: ./.github/actions/setup-node-ci
 
-      - name: Run ESLint
+      # Each step below runs only when every earlier step passed.
+      - name: Run ESLint and ASCII prose lint
+        if: steps.changes.outputs.code == 'true'
         run: npm run lint
 
-  typecheck:
-    name: Type Check
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Setup Node and install
-        uses: ./.github/actions/setup-node-ci
-
       - name: Run TypeScript typecheck
+        if: steps.changes.outputs.code == 'true'
         run: npm run typecheck
 
-  unit-tests:
-    name: Unit Tests
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Setup Node and install
-        uses: ./.github/actions/setup-node-ci
-
       - name: Run unit tests
+        if: steps.changes.outputs.code == 'true'
         run: npm run test
 
-  build:
-    name: Build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Setup Node and install
-        uses: ./.github/actions/setup-node-ci
-
       - name: Run build
+        if: steps.changes.outputs.code == 'true'
         run: npm run build
 
-  audit:
-    name: Dependency Audit
-    runs-on: ubuntu-latest
+  # Fails only on vulnerable dependencies this PR adds or changes. The full
+  # production audit runs in dependency-audit.yml.
+  dependency-review:
+    name: Dependency Review
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    needs: [verify]
+    if: github.event_name == 'pull_request' && needs.verify.outputs.code == 'true'
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Setup Node and install
-        uses: ./.github/actions/setup-node-ci
-
-      - name: Dependency audit (high/critical)
-        run: npm audit --omit=dev --audit-level=high
+      - name: Dependency Review
+        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+        with:
+          fail-on-severity: high
 
   # Full-stack Playwright: seeded API + rate-limited login.
-  # Release gate on PRs into master. Manual re-run via workflow_dispatch.
+  # Release gate on PRs into master; on demand with run_e2e.
   # Skipped on push, on PRs into other branches, and for Dependabot PRs.
   # Demo seed passwords come from .secrets.example; optional GH secrets override.
   e2e:
     name: Playwright
+    needs: [verify]
     if: >
-      github.actor != 'dependabot[bot]'
-      && (
-        github.event_name == 'workflow_dispatch'
-        || (github.event_name == 'pull_request' && github.base_ref == 'master')
-      )
-    runs-on: ubuntu-latest
+      github.actor != 'dependabot[bot]' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.run_e2e) ||
+       (github.event_name == 'pull_request' && github.base_ref == 'master' &&
+        needs.verify.outputs.code == 'true'))
+    runs-on: ubuntu-26.04
     timeout-minutes: 45
     env:
       CI: true
@@ -186,68 +201,19 @@ jobs:
         working-directory: ecommerce-admin-dashboard
         run: npm run test:e2e
 
-  ci:
-    name: CI Status Check
-    runs-on: ubuntu-latest
-    needs: [lint, typecheck, unit-tests, build, audit, e2e]
-    if: always()
-    steps:
-      - name: Check all jobs status
-        env:
-          LINT_STATUS: ${{ needs.lint.result }}
-          TYPECHECK_STATUS: ${{ needs.typecheck.result }}
-          UNIT_STATUS: ${{ needs.unit-tests.result }}
-          BUILD_STATUS: ${{ needs.build.result }}
-          AUDIT_STATUS: ${{ needs.audit.result }}
-          E2E_STATUS: ${{ needs.e2e.result }}
-          EVENT_NAME: ${{ github.event_name }}
-          BASE_REF: ${{ github.base_ref }}
-          ACTOR: ${{ github.actor }}
-        run: |
-          echo "lint: $LINT_STATUS"
-          echo "typecheck: $TYPECHECK_STATUS"
-          echo "unit-tests: $UNIT_STATUS"
-          echo "build: $BUILD_STATUS"
-          echo "audit: $AUDIT_STATUS"
-          echo "e2e: $E2E_STATUS"
-
-          for status in "$LINT_STATUS" "$TYPECHECK_STATUS" "$UNIT_STATUS" "$BUILD_STATUS" "$AUDIT_STATUS"; do
-            if [ "$status" = "failure" ] || [ "$status" = "cancelled" ]; then
-              echo "One of the required parallel jobs failed or was cancelled."
-              exit 1
-            fi
-          done
-
-          e2e_required=false
-          if [ "$ACTOR" != "dependabot[bot]" ]; then
-            if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
-              e2e_required=true
-            elif [ "$EVENT_NAME" = "pull_request" ] && [ "$BASE_REF" = "master" ]; then
-              e2e_required=true
-            fi
-          fi
-
-          if [ "$e2e_required" = true ]; then
-            if [ "$E2E_STATUS" != "success" ]; then
-              echo "Playwright is required for this event and did not succeed ($E2E_STATUS)."
-              exit 1
-            fi
-          elif [ "$E2E_STATUS" = "failure" ] || [ "$E2E_STATUS" = "cancelled" ]; then
-            echo "Playwright failed or was cancelled."
-            exit 1
-          fi
-
-          echo "All checks passed successfully!"
-
   # Docker jobs mirror ecommerce-store-api. The image has no API origin baked in:
   # the container renders /config.js from API_BASE_URL at start.
+  # Runs alongside Playwright when a PR changes the image inputs, on release PRs
+  # into master, and on demand with run_docker_validate.
   docker-validate:
     name: Docker Validate
-    runs-on: ubuntu-latest
-    needs: [ci]
-    # ci runs with always(), so the implicit success() check would skip this job;
-    # gate on ci's result instead.
-    if: ${{ !cancelled() && needs.ci.result == 'success' && github.event_name == 'pull_request' }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    needs: [verify]
+    if: >
+      (github.event_name == 'pull_request' && needs.verify.outputs.code == 'true' &&
+       (needs.verify.outputs.docker == 'true' || github.base_ref == 'master')) ||
+      (github.event_name == 'workflow_dispatch' && inputs.run_docker_validate)
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -300,9 +266,69 @@ jobs:
           curl -fsS http://localhost:8080/config.js | grep -F 'apiBaseUrl: "https://api.example.test"'
           docker rm -f admin
 
+  ci:
+    name: CI Status Check
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    needs: [verify, dependency-review, e2e, docker-validate]
+    # always() so a failed or skipped need still reports; drafts skip it, and
+    # ready_for_review starts a fresh run.
+    if: always() && (github.event_name != 'pull_request' || !github.event.pull_request.draft)
+    steps:
+      - name: Check all jobs status
+        env:
+          CODE: ${{ needs.verify.outputs.code }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          # Release PRs into master that change code must pass Verify, Dependency
+          # Review and Docker Validate, and Playwright unless Dependabot opened
+          # the PR. Pushes must pass Verify before docker-publish. Other PRs and
+          # manual runs only fail on failure/cancelled (docs-only PRs and
+          # unselected suites skip by design).
+          release=false
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ] && [ "$GITHUB_BASE_REF" = "master" ] && [ "$CODE" = "true" ]; then
+            release=true
+          fi
+          verify_required=$release
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            verify_required=true
+          fi
+          e2e_required=$release
+          if [ "$ACTOR" = "dependabot[bot]" ]; then
+            e2e_required=false
+          fi
+
+          echo "event: $GITHUB_EVENT_NAME ($GITHUB_REF), release: $release"
+
+          failed=false
+          check() {
+            local name="$1" status="$2" require_success="$3"
+            echo "$name: $status"
+            if [ "$status" = "failure" ] || [ "$status" = "cancelled" ]; then
+              echo "::error::$name $status"
+              failed=true
+            elif [ "$require_success" = true ] && [ "$status" != "success" ]; then
+              echo "::error::$name was $status but must succeed on this run"
+              failed=true
+            fi
+          }
+
+          check verify "${{ needs.verify.result }}" "$verify_required"
+          check dependency-review "${{ needs.dependency-review.result }}" "$release"
+          check docker-validate "${{ needs.docker-validate.result }}" "$release"
+          check e2e "${{ needs.e2e.result }}" "$e2e_required"
+
+          if [ "$failed" = true ]; then
+            echo "One or more required jobs did not pass."
+            exit 1
+          fi
+
+          echo "All checks passed successfully!"
+
   docker-publish:
     name: Docker Publish
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
     needs: [ci]
     if: ${{ !cancelled() && needs.ci.result == 'success' && github.event_name == 'push' && (github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v')) }}
     permissions:

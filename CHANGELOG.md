@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- CodeQL code scanning for the TypeScript sources and the workflows, on pushes and PRs into `master` and `develop` and weekly. Findings show under Security > Code scanning; no required check depends on it.
 - Error tracking with Sentry for render and unhandled errors, off unless `SENTRY_DSN` is set on the container (or `VITE_SENTRY_DSN` at build time). Events carry the stack and page path only, and builds without a DSN never load the SDK.
 
 ## [0.9.0] - 2026-11-03
