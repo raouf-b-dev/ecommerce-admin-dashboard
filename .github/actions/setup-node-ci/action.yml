@@ -45,8 +45,10 @@ runs:
         restore-keys: |
           npm-${{ runner.os }}-
 
+    # The audit runs in its own workflow (dependency-audit.yml); --prefer-offline
+    # uses the restored npm cache before the registry.
     - name: Install dependencies
       if: inputs.install == 'true'
       shell: bash
       working-directory: ${{ inputs.working-directory }}
-      run: npm ci
+      run: npm ci --no-audit --no-fund --prefer-offline

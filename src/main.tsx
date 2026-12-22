@@ -8,6 +8,10 @@ import { ThemeProvider } from '@/components/theme/theme-provider';
 import { ThemeAwareToaster } from '@/components/theme/theme-aware-toaster';
 import { WebSocketProvider } from '@/lib/ws/websocket-provider';
 import { hasHttpStatus } from '@/lib/api/parse-api-error';
+import {
+  readErrorTrackingSettings,
+  startErrorTracking,
+} from '@/lib/error-tracking';
 import '@fontsource-variable/inter';
 import '@/index.css';
 
@@ -40,8 +44,18 @@ const queryClient = new QueryClient({
   },
 });
 
-void enableMocking().then(() => {
-  ReactDOM.createRoot(document.getElementById('root')!).render(
+const errorTracking = startErrorTracking(
+  readErrorTrackingSettings({
+    runtime: window.__APP_CONFIG__,
+    buildDsn: import.meta.env.VITE_SENTRY_DSN,
+    buildEnvironment: import.meta.env.VITE_SENTRY_ENVIRONMENT,
+    buildRelease: import.meta.env.VITE_SENTRY_RELEASE,
+    mode: import.meta.env.MODE,
+  }),
+);
+
+void Promise.all([errorTracking, enableMocking()]).then(([rootOptions]) => {
+  ReactDOM.createRoot(document.getElementById('root')!, rootOptions).render(
     <React.StrictMode>
       <QueryClientProvider client={queryClient}>
         <ThemeProvider defaultTheme="system">
