@@ -27,7 +27,7 @@ Security baseline for this admin SPA. The API remains the authority for authn/au
 
 ## Dependencies and supply chain
 
-- Keep dependencies updated. CI blocks on `npm audit --omit=dev --audit-level=high`. Dependabot opens weekly grouped PRs for npm and GitHub Actions (see [`.github/dependabot.yml`](.github/dependabot.yml)).
+- Keep dependencies updated. Dependency Review blocks pull requests that add or change a dependency with a high or critical advisory. The full `npm audit --omit=dev --audit-level=high` runs weekly and on pull requests into `master`. Dependabot opens grouped PRs, weekly for npm and monthly for GitHub Actions (see [`.github/dependabot.yml`](.github/dependabot.yml)).
 - Prefer an OpenAPI-generated client so request shapes stay aligned with the server.
 
 ## Reporting a vulnerability

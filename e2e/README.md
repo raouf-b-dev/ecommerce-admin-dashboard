@@ -63,7 +63,7 @@ Unauthenticated redirect and login-failure tests do not require credentials. The
 
 ## CI
 
-The `e2e` GitHub Actions job runs on PRs into `main`/`master` and on `workflow_dispatch`. Push to those branches skips it (the merge PR already ran it). Feature PRs into other branches skip it. The `ci` aggregator waits on Playwright: skipped is a pass; failure or cancelled is a fail. On `main`/`master` PRs, Playwright must succeed.
+The `e2e` GitHub Actions job runs on PRs into `main`/`master` that change code and on `workflow_dispatch` with `run_e2e` ticked. Push to those branches skips it (the merge PR already ran it). Feature PRs into other branches skip it. The `ci` aggregator waits on Playwright: skipped is a pass; failure or cancelled is a fail. On `main`/`master` PRs, Playwright must succeed.
 
 CI copies [`.secrets.example`](../.secrets.example) to `.secrets` before Playwright. `playwright.config.ts` loads that file (and strips empty GitHub secret placeholders so they do not block the defaults). Optional repository secrets override the demo values when set:
 
