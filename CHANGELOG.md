@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- CodeQL code scanning for the TypeScript sources and the workflows, on pushes and PRs into `master` and `develop` and weekly. Findings show under Security > Code scanning; no required check depends on it.
+
 ## [0.9.0] - 2026-11-03
 
 Works with ecommerce-store-api v0.14.0 or later. The generated client matches API v0.14.0.
