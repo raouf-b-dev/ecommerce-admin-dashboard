@@ -72,6 +72,8 @@ docker pull ghcr.io/raouf-b-dev/ecommerce-admin-dashboard:0.9.0
 docker run --rm -p 8080:8080 -e API_BASE_URL=http://localhost:3000 ghcr.io/raouf-b-dev/ecommerce-admin-dashboard:0.9.0
 ```
 
+Error tracking with Sentry is off by default. Set `SENTRY_DSN` (and optionally `SENTRY_ENVIRONMENT` and `SENTRY_RELEASE`) on the container, or `VITE_SENTRY_DSN` at build time, to report render and unhandled errors. Events carry the stack and the page path only; headers, cookies, query strings and user data stay out ([`src/lib/error-tracking.ts`](src/lib/error-tracking.ts)). Without a DSN the SDK is never downloaded.
+
 For the full stack (API, Postgres, Redis, storefront), use [ecommerce-platform](https://github.com/raouf-b-dev/ecommerce-platform).
 
 ## Screenshots
