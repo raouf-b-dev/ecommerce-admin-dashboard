@@ -156,12 +156,15 @@ export function DashboardRevenueChart({
                 contentStyle={TOOLTIP_CONTENT_STYLE}
                 labelStyle={TOOLTIP_LABEL_STYLE}
                 cursor={{ stroke: 'var(--border)' }}
-                formatter={(value: number) => [
-                  isCountMetric
-                    ? String(value)
-                    : formatMoney(value, currency),
-                  metricLabel,
-                ]}
+                formatter={(value) => {
+                  const amount = Number(value);
+                  return [
+                    isCountMetric
+                      ? String(amount)
+                      : formatMoney(amount, currency),
+                    metricLabel,
+                  ];
+                }}
                 labelFormatter={(label) => String(label)}
               />
               <Area
