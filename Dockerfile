@@ -3,7 +3,7 @@
 # -- Stage 1: build -------------------------------------------------------------
 # The static bundle does not depend on the target CPU, so this stage runs on the
 # build platform and a multi-arch build compiles it once.
-FROM --platform=$BUILDPLATFORM node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build
+FROM --platform=$BUILDPLATFORM node:26.15.1-alpine3.24@sha256:dd6f241b9c59c6b93629e3b597f4581a834bce342b9834a68cd6cb264abe113f AS build
 WORKDIR /app
 
 # git fetches the agent kit, a dev dependency pinned to a tag (.npmrc allow-git=root).
