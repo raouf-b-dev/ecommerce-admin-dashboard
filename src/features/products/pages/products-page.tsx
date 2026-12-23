@@ -258,7 +258,7 @@ function ProductsPage() {
                   id="products-category-id"
                   value={categoryIdDraft}
                   onChange={(e) => setCategoryIdDraft(e.target.value)}
-                  className="h-8 rounded-md border border-input bg-background px-2.5 text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                  className="h-8 rounded-md border border-input bg-background px-2.5 text-xs focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
                 >
                   <option value="">All categories</option>
                   {(categories ?? []).map((cat) => (

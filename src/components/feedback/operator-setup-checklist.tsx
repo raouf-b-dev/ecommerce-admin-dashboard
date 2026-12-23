@@ -5,14 +5,17 @@ import type { OperatorSetupStepView } from '@/lib/operator-setup';
 type OperatorSetupChecklistProps = {
   steps: OperatorSetupStepView[];
   heading?: string;
+  /** Label of the button that opens a ready step. */
+  openStepLabel?: string;
 };
 
 export function OperatorSetupChecklist({
   steps,
   heading = 'First-time operator setup',
+  openStepLabel = 'Open',
 }: OperatorSetupChecklistProps) {
   return (
-    <div className="mx-auto max-w-lg py-4 text-left">
+    <div className="mx-auto max-w-lg py-4 text-start">
       <h3 className="mb-3 text-sm font-semibold text-foreground">{heading}</h3>
       <ol className="space-y-3">
         {steps.map((step, index) => (
@@ -36,7 +39,7 @@ export function OperatorSetupChecklist({
               ) : null}
               {step.status === 'ready' && step.href ? (
                 <Button variant="outline" size="sm" asChild className="mt-1">
-                  <Link to={step.href}>Open</Link>
+                  <Link to={step.href}>{openStepLabel}</Link>
                 </Button>
               ) : null}
             </div>

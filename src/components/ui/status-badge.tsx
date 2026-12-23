@@ -1,186 +1,81 @@
+import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-import { formatStatusLabel } from '@/lib/format';
-import {
-  type InventorySeverity,
-  getOrderStatusDotClass,
-  resolveInventorySeverity,
-} from '@/lib/status';
 
-type OrderStatusType =
-  | 'pending_payment'
-  | 'payment_failed'
-  | 'confirmed'
-  | 'processing'
-  | 'shipped'
-  | 'delivered'
-  | 'cancelled'
-  | 'refunded'
-  | string;
+/**
+ * Semantic tone of a status pill. Features map their own statuses to a tone
+ * (orders, stock, active flags); this primitive knows no domain values.
+ */
+export type StatusBadgeVariant =
+  'neutral' | 'primary' | 'positive' | 'warning' | 'negative' | 'info';
 
-type StatusBadgeProps =
-  | {
-      variant: 'order';
-      status: OrderStatusType;
-      className?: string;
-    }
-  | {
-      variant: 'product';
-      isActive: boolean;
-      className?: string;
-    }
-  | {
-      variant: 'user';
-      isActive: boolean;
-      className?: string;
-    }
-  | {
-      variant: 'inventory';
-      status?: 'critical' | 'low' | 'healthy';
-      availableQuantity?: number;
-      lowStockThreshold?: number;
-      className?: string;
-    };
-
-type BadgeStyle = {
-  label: string;
-  pillClasses: string;
-  dotClasses: string;
+type StatusBadgeProps = {
+  variant: StatusBadgeVariant;
+  label: ReactNode;
+  /** Show the leading dot. Defaults to true. */
+  dot?: boolean;
+  /** Overrides the tone's dot color, for a feature with its own dot scale. */
+  dotClassName?: string;
+  className?: string;
 };
 
-function getOrderBadgeStyle(status: string): BadgeStyle {
-  const dotClasses = getOrderStatusDotClass(status);
-  switch (status) {
-    case 'delivered':
-    case 'shipped':
-      return {
-        label: formatStatusLabel(status),
-        pillClasses:
-          'bg-tint-1 text-tint-1-foreground border-positive/30',
-        dotClasses,
-      };
-    case 'confirmed':
-      return {
-        label: formatStatusLabel(status),
-        pillClasses:
-          'bg-tint-3 text-tint-3-foreground border-tint-3-foreground/25',
-        dotClasses,
-      };
-    case 'processing':
-    case 'pending_payment':
-      return {
-        label: formatStatusLabel(status),
-        pillClasses:
-          'bg-tint-2 text-tint-2-foreground border-tint-2-foreground/25',
-        dotClasses,
-      };
-    case 'payment_failed':
-    case 'cancelled':
-      return {
-        label: formatStatusLabel(status),
-        pillClasses:
-          'bg-tint-4 text-tint-4-foreground border-negative/30',
-        dotClasses,
-      };
-    case 'refunded':
-    default:
-      return {
-        label: formatStatusLabel(status),
-        pillClasses:
-          'bg-secondary text-secondary-foreground border-border',
-        dotClasses,
-      };
-  }
-}
+const VARIANT_CLASSES: Record<
+  StatusBadgeVariant,
+  { pill: string; dot: string }
+> = {
+  neutral: {
+    pill: 'bg-secondary text-secondary-foreground border-border',
+    dot: 'bg-muted-foreground',
+  },
+  primary: {
+    pill: 'bg-primary/10 text-primary border-primary/30',
+    dot: 'bg-primary',
+  },
+  positive: {
+    pill: 'bg-tint-1 text-tint-1-foreground border-positive/30',
+    dot: 'bg-positive',
+  },
+  warning: {
+    pill: 'bg-tint-2 text-tint-2-foreground border-tint-2-foreground/25',
+    dot: 'bg-tint-2-foreground',
+  },
+  negative: {
+    pill: 'bg-tint-4 text-tint-4-foreground border-negative/30',
+    dot: 'bg-negative',
+  },
+  info: {
+    pill: 'bg-tint-3 text-tint-3-foreground border-tint-3-foreground/25',
+    dot: 'bg-tint-3-foreground',
+  },
+};
 
-function getProductBadgeStyle(isActive: boolean): BadgeStyle {
-  if (isActive) {
-    return {
-      label: 'Active',
-      pillClasses:
-        'bg-tint-1 text-tint-1-foreground border-positive/30',
-      dotClasses: 'bg-positive',
-    };
-  }
-  return {
-    label: 'Inactive',
-    pillClasses: 'bg-secondary text-secondary-foreground border-border',
-    dotClasses: 'bg-muted-foreground',
-  };
-}
-
-function getInventoryBadgeStyle(
-  status?: InventorySeverity,
-  available?: number,
-  threshold?: number,
-): BadgeStyle | null {
-  const resolvedStatus = resolveInventorySeverity(available, threshold, status);
-
-  if (!resolvedStatus) {
-    return null;
-  }
-
-  switch (resolvedStatus) {
-    case 'critical':
-      return {
-        label: 'Critical',
-        pillClasses:
-          'bg-tint-4 text-tint-4-foreground border-negative/30',
-        dotClasses: 'bg-negative',
-      };
-    case 'low':
-      return {
-        label: 'Low stock',
-        pillClasses:
-          'bg-tint-2 text-tint-2-foreground border-tint-2-foreground/25',
-        dotClasses: 'bg-tint-2-foreground',
-      };
-    case 'healthy':
-      return {
-        label: 'Healthy',
-        pillClasses:
-          'bg-tint-1 text-tint-1-foreground border-positive/30',
-        dotClasses: 'bg-positive',
-      };
-  }
-}
-
-export function StatusBadge(props: StatusBadgeProps) {
-  let style: BadgeStyle | null;
-
-  switch (props.variant) {
-    case 'order':
-      style = getOrderBadgeStyle(props.status);
-      break;
-    case 'product':
-    case 'user':
-      style = getProductBadgeStyle(props.isActive);
-      break;
-    case 'inventory':
-      style = getInventoryBadgeStyle(
-        props.status,
-        props.availableQuantity,
-        props.lowStockThreshold,
-      );
-      break;
-  }
-
-  if (!style) {
-    return null;
-  }
+export function StatusBadge({
+  variant,
+  label,
+  dot = true,
+  dotClassName,
+  className,
+}: StatusBadgeProps) {
+  const classes = VARIANT_CLASSES[variant];
 
   return (
     <span
+      data-variant={variant}
       className={cn(
         'inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-sm font-medium',
-        style.pillClasses,
-        props.className,
+        classes.pill,
+        className,
       )}
     >
-      <span
-        className={cn('h-1.5 w-1.5 shrink-0 rounded-full', style.dotClasses)}
-        aria-hidden="true"
-      />
-      <span className="truncate capitalize">{style.label}</span>
+      {dot ? (
+        <span
+          className={cn(
+            'h-1.5 w-1.5 shrink-0 rounded-full',
+            dotClassName ?? classes.dot,
+          )}
+          aria-hidden="true"
+        />
+      ) : null}
+      <span className="truncate capitalize">{label}</span>
     </span>
   );
 }

@@ -3,7 +3,24 @@ import { Button } from '@/components/ui/button';
 import type { ReactNode } from 'react';
 import { getErrorMessage } from '@/lib/api/parse-api-error';
 
+export type QueryStateAlertLabels = {
+  couldNotLoad: (resource: string) => string;
+  couldNotRefresh: (resource: string) => string;
+  showingLastResults: string;
+  unexpectedError: string;
+  retry: string;
+};
+
+export const DEFAULT_QUERY_STATE_ALERT_LABELS: QueryStateAlertLabels = {
+  couldNotLoad: (resource) => `Could not load ${resource}`,
+  couldNotRefresh: (resource) => `Could not refresh ${resource}`,
+  showingLastResults: 'Showing the last loaded results.',
+  unexpectedError: 'Unexpected error',
+  retry: 'Retry',
+};
+
 type QueryStateAlertProps = {
+  labels?: Partial<QueryStateAlertLabels>;
   isError: boolean;
   hasData: boolean;
   error: unknown;
@@ -17,14 +34,16 @@ export function QueryStateAlert({
   error,
   onRetry,
   resource,
+  labels,
 }: QueryStateAlertProps) {
   if (!isError) {
     return null;
   }
 
+  const text = { ...DEFAULT_QUERY_STATE_ALERT_LABELS, ...labels };
   const message = getErrorMessage(
     error,
-    hasData ? 'Showing the last loaded results.' : 'Unexpected error',
+    hasData ? text.showingLastResults : text.unexpectedError,
   );
 
   return (
@@ -33,12 +52,12 @@ export function QueryStateAlert({
       aria-live="polite"
     >
       <AlertTitle>
-        {hasData ? `Could not refresh ${resource}` : `Could not load ${resource}`}
+        {hasData ? text.couldNotRefresh(resource) : text.couldNotLoad(resource)}
       </AlertTitle>
       <AlertDescription className="flex flex-wrap items-center gap-3">
         <span>{message}</span>
         <Button type="button" variant="outline" size="sm" onClick={onRetry}>
-          Retry
+          {text.retry}
         </Button>
       </AlertDescription>
     </Alert>

@@ -6,101 +6,160 @@
  * tint-*) and never raw colors. positive and negative are status text colors
  * (trend deltas, stock state); each keeps WCAG AA 4.5:1 on background, card,
  * muted, and its own 10% tint in both themes.
- * Values are bare HSL channels because tailwind.config.js wraps them with
- * hsl(var(--token)). The storefront holds the same accent as oklch() in its
- * own globals.css; do not copy one app's variable strings into the other.
+ * Values are oklch() and use the same shared palette as the storefront's
+ * globals.css (Tailwind v4 @theme inline). positive, negative, and
+ * destructive-foreground are admin-only tokens.
  */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans:
+    'Inter Variable', ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-tint-1: var(--tint-1);
+  --color-tint-1-foreground: var(--tint-1-foreground);
+  --color-tint-2: var(--tint-2);
+  --color-tint-2-foreground: var(--tint-2-foreground);
+  --color-tint-3: var(--tint-3);
+  --color-tint-3-foreground: var(--tint-3-foreground);
+  --color-tint-4: var(--tint-4);
+  --color-tint-4-foreground: var(--tint-4-foreground);
+  --color-tint-5: var(--tint-5);
+  --color-tint-5-foreground: var(--tint-5-foreground);
+  /* Same radius steps as the Tailwind v3 config, so layouts keep their corners. */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+}
 
 :root {
-  --background: 0 0% 100%;
-  --foreground: 0 0% 3.9%;
-  --card: 0 0% 100%;
-  --card-foreground: 0 0% 3.9%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 0 0% 3.9%;
-  --primary: 158.4 56.1% 24.2%;
-  --primary-foreground: 0 0% 98%;
-  --secondary: 0 0% 96.1%;
-  --secondary-foreground: 0 0% 9.1%;
-  --muted: 0 0% 96.1%;
-  --muted-foreground: 0 0% 45.2%;
-  --accent: 0 0% 96.1%;
-  --accent-foreground: 0 0% 9.1%;
-  --border: 0 0% 89.8%;
-  --input: 0 0% 89.8%;
-  --ring: 155.7 33.5% 44.5%;
-  --destructive: 0 72.2% 46%;
-  --destructive-foreground: 0 0% 98%;
-  --positive: 158.4 56.1% 24.2%;
-  --negative: 0 72.2% 40%;
-  --chart-1: 153.3 44.4% 70.4%;
-  --chart-2: 155.8 34.3% 50.4%;
-  --chart-3: 156.9 42.3% 35.9%;
-  --chart-4: 158.4 56.1% 24.2%;
-  --chart-5: 157.9 57% 16.4%;
-  --tint-1: 150.8 48.3% 90.1%;
-  --tint-1-foreground: 157.1 46.7% 23.8%;
-  --tint-2: 31.4 73.3% 90.8%;
-  --tint-2-foreground: 33.1 48.1% 29.2%;
-  --tint-3: 211.1 81.8% 93.1%;
-  --tint-3-foreground: 210.1 42.8% 31.3%;
-  --tint-4: 9.3 98.8% 93.8%;
-  --tint-4-foreground: 8.2 36% 35.6%;
-  --tint-5: 272.7 55.5% 93.9%;
-  --tint-5-foreground: 274.5 23.2% 33.6%;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.44 0.08 165);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.45 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --positive: oklch(0.44 0.08 165);
+  --negative: oklch(0.5 0.19 27);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.5 0.11 165);
+  --chart-1: oklch(0.82 0.08 165);
+  --chart-2: oklch(0.68 0.1 165);
+  --chart-3: oklch(0.55 0.09 165);
+  --chart-4: oklch(0.44 0.08 165);
+  --chart-5: oklch(0.34 0.06 165);
+  --tint-1: oklch(0.94 0.03 165);
+  --tint-1-foreground: oklch(0.42 0.07 165);
+  --tint-2: oklch(0.94 0.03 70);
+  --tint-2-foreground: oklch(0.45 0.07 70);
+  --tint-3: oklch(0.94 0.025 250);
+  --tint-3-foreground: oklch(0.42 0.07 250);
+  --tint-4: oklch(0.94 0.03 30);
+  --tint-4-foreground: oklch(0.45 0.08 30);
+  --tint-5: oklch(0.94 0.025 310);
+  --tint-5-foreground: oklch(0.42 0.07 310);
   --radius: 0.625rem;
   color-scheme: light;
 }
 
 .dark {
-  --background: 0 0% 3.9%;
-  --foreground: 0 0% 98%;
-  --card: 0 0% 9.1%;
-  --card-foreground: 0 0% 98%;
-  --popover: 0 0% 9.1%;
-  --popover-foreground: 0 0% 98%;
-  --primary: 154.7 45.9% 63%;
-  --primary-foreground: 153.4 30.9% 7.5%;
-  --secondary: 0 0% 14.9%;
-  --secondary-foreground: 0 0% 98%;
-  --muted: 0 0% 14.9%;
-  --muted-foreground: 0 0% 63%;
-  --accent: 0 0% 14.9%;
-  --accent-foreground: 0 0% 98%;
-  --border: 0 0% 16%;
-  --input: 0 0% 18%;
-  --ring: 156 35.6% 42%;
-  --destructive: 0 62.8% 40%;
-  --destructive-foreground: 0 0% 98%;
-  --positive: 152.7 43.6% 74%;
-  --negative: 0 77.4% 75%;
-  --chart-1: 153.3 44.4% 70.4%;
-  --chart-2: 155.8 34.3% 50.4%;
-  --chart-3: 156.9 42.3% 35.9%;
-  --chart-4: 158.4 56.1% 24.2%;
-  --chart-5: 157.9 57% 16.4%;
-  --tint-1: 155 35.8% 15.1%;
-  --tint-1-foreground: 152.7 43.6% 74%;
-  --tint-2: 32.5 44.4% 16%;
-  --tint-2-foreground: 31.8 71.7% 78.2%;
-  --tint-3: 210.4 37.1% 18.7%;
-  --tint-3-foreground: 210.8 70.5% 81.3%;
-  --tint-4: 8.6 30.7% 19.1%;
-  --tint-4-foreground: 9 77.4% 82.5%;
-  --tint-5: 274.1 20.6% 19.8%;
-  --tint-5-foreground: 273.3 47% 83.3%;
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.78 0.1 165);
+  --primary-foreground: oklch(0.2 0.02 165);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.8 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.2 0.02 22);
+  --positive: oklch(0.84 0.07 165);
+  --negative: oklch(0.77 0.12 22);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.82 0.1 165);
+  --chart-1: oklch(0.82 0.08 165);
+  --chart-2: oklch(0.68 0.1 165);
+  --chart-3: oklch(0.55 0.09 165);
+  --chart-4: oklch(0.44 0.08 165);
+  --chart-5: oklch(0.34 0.06 165);
+  --tint-1: oklch(0.3 0.04 165);
+  --tint-1-foreground: oklch(0.84 0.07 165);
+  --tint-2: oklch(0.3 0.04 70);
+  --tint-2-foreground: oklch(0.86 0.07 70);
+  --tint-3: oklch(0.3 0.04 250);
+  --tint-3-foreground: oklch(0.84 0.06 250);
+  --tint-4: oklch(0.3 0.04 30);
+  --tint-4-foreground: oklch(0.84 0.07 30);
+  --tint-5: oklch(0.3 0.04 310);
+  --tint-5-foreground: oklch(0.84 0.06 310);
   color-scheme: dark;
 }
 
-* {
-  @apply border-border;
-}
+@layer base {
+  * {
+    @apply border-border;
+  }
 
-body {
-  @apply bg-background text-foreground min-h-screen font-sans antialiased;
+  body {
+    @apply bg-background text-foreground min-h-screen font-sans antialiased;
+  }
+
+  /* Tailwind v4 dropped these v3 defaults; keep them so controls look the same. */
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--muted-foreground);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
 #root {

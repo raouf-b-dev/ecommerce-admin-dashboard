@@ -21,7 +21,7 @@ import { OperatorSetupChecklist } from '@/components/feedback/operator-setup-che
 import { TableEmptyState } from '@/components/feedback/table-empty-state';
 import { formatDateTime } from '@/lib/format';
 import type { OperatorSetupStepView } from '@/lib/operator-setup';
-import { StatusBadge } from '@/components/ui/status-badge';
+import { StockStatusBadge } from '@/features/inventory/components/stock-status-badge';
 import type {
   InventoryListFilters,
   InventoryListItemResponseDto,
@@ -107,7 +107,7 @@ export function InventoryTable({
                 {row.original.availableQuantity}
               </span>
               {row.original.availableQuantity <= 0 ? (
-                <StatusBadge variant="inventory" status="critical" />
+                <StockStatusBadge status="critical" />
               ) : null}
             </div>
           ),

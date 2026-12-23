@@ -22,7 +22,7 @@ import { TableEmptyState } from '@/components/feedback/table-empty-state';
 import { ProductNameCell } from '@/components/media/product-name-cell';
 import { formatDate, formatMoney, formatOptionalText } from '@/lib/format';
 import type { OperatorSetupStepView } from '@/lib/operator-setup';
-import { StatusBadge } from '@/components/ui/status-badge';
+import { ProductStatusBadge } from '@/features/products/components/product-status-badge';
 import type {
   ListProductsQuery,
   ProductListFilters,
@@ -128,7 +128,7 @@ export function ProductsTable({
           accessorKey: 'isActive',
           header: 'Status',
           cell: ({ row }) => (
-            <StatusBadge variant="product" isActive={row.original.isActive} />
+            <ProductStatusBadge isActive={row.original.isActive} />
           ),
         },
         {

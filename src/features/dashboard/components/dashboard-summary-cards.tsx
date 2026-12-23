@@ -24,7 +24,7 @@ type KpiCardProps = {
 
 function KpiCard({ title, value, delta, detail, hint }: KpiCardProps) {
   return (
-    <Card className="border border-border/80 bg-card shadow-sm transition-shadow hover:shadow-md">
+    <Card className="border border-border/80 bg-card shadow-xs transition-shadow hover:shadow-md">
       <CardHeader className="pb-2">
         <div className="flex items-center justify-between">
           <CardDescription className="text-xs font-medium uppercase tracking-wider text-muted-foreground">

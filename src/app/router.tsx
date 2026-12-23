@@ -53,7 +53,7 @@ const UserDetailPage = lazy(() =>
 );
 
 function RouteFallback() {
-  return <QueryLoading>Loading page…</QueryLoading>;
+  return <QueryLoading>Loading page...</QueryLoading>;
 }
 
 function RootDocumentTitle() {

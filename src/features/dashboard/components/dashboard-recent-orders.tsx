@@ -7,7 +7,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { StatusBadge } from '@/components/ui/status-badge';
+import { OrderStatusBadge } from '@/features/orders/components/order-status-badge';
 import type { OrderListItemResponseDto } from '@/features/orders/types';
 import { formatMoney, formatOptionalText } from '@/lib/format';
 
@@ -48,7 +48,7 @@ export function DashboardRecentOrders({ items }: Props) {
                 {formatOptionalText(order.userEmail)}
               </TableCell>
               <TableCell>
-                <StatusBadge variant="order" status={order.status} />
+                <OrderStatusBadge status={order.status} />
               </TableCell>
               <TableCell className="text-right font-medium tabular-nums text-foreground">
                 {formatMoney(order.totalAmount, order.currency)}

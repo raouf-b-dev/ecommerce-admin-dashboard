@@ -15,6 +15,8 @@ export default defineConfig({
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.{spec,test}.{ts,tsx}'],
     exclude: ['e2e/**'],
+    // Load the theme stylesheet so its contrast spec can read the shipped tokens.
+    css: { include: [/src\/index\.css/] },
     // Local: list each file as it runs. CI: compact default.
     reporters: process.env.CI ? ['default'] : ['verbose'],
   },

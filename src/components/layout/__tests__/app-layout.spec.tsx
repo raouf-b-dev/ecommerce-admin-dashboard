@@ -83,4 +83,24 @@ describe('AppLayout', () => {
     expect(mobileMenuButton).toBeInTheDocument();
     expect(mobileMenuButton).toHaveClass('lg:hidden');
   });
+
+  it('uses overridden labels for the skip link', () => {
+    render(
+      <ThemeProvider>
+        <MemoryRouter initialEntries={['/']}>
+          <Routes>
+            <Route
+              element={<AppLayout labels={{ skipToMain: 'Aller au contenu' }} />}
+            >
+              <Route index element={<div>Dashboard content</div>} />
+            </Route>
+          </Routes>
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+
+    expect(
+      screen.getByRole('link', { name: 'Aller au contenu' }),
+    ).toHaveAttribute('href', '#main');
+  });
 });

@@ -1,59 +1,60 @@
 import { render, screen } from '@testing-library/react';
-import { StatusBadge } from '@/components/ui/status-badge';
+import {
+  StatusBadge,
+  type StatusBadgeVariant,
+} from '@/components/ui/status-badge';
+
+const VARIANTS: ReadonlyArray<readonly [StatusBadgeVariant, string, string]> = [
+  ['neutral', 'bg-secondary', 'bg-muted-foreground'],
+  ['primary', 'bg-primary/10', 'bg-primary'],
+  ['positive', 'bg-tint-1', 'bg-positive'],
+  ['warning', 'bg-tint-2', 'bg-tint-2-foreground'],
+  ['negative', 'bg-tint-4', 'bg-negative'],
+  ['info', 'bg-tint-3', 'bg-tint-3-foreground'],
+];
+
+function pillOf(label: string): HTMLElement {
+  const pill = screen.getByText(label).parentElement;
+  if (!pill) throw new Error(`no pill around ${label}`);
+  return pill;
+}
 
 describe('StatusBadge', () => {
-  it('renders order statuses correctly', () => {
-    const { rerender } = render(<StatusBadge variant="order" status="delivered" />);
-    expect(screen.getByText(/delivered/i)).toBeInTheDocument();
+  it.each(VARIANTS)(
+    'renders the %s variant with its pill and dot tokens',
+    (variant, pillClass, dotClass) => {
+      render(<StatusBadge variant={variant} label={`${variant} label`} />);
 
-    rerender(<StatusBadge variant="order" status="pending_payment" />);
-    expect(screen.getByText(/pending payment/i)).toBeInTheDocument();
+      const pill = pillOf(`${variant} label`);
+      expect(pill).toHaveAttribute('data-variant', variant);
+      expect(pill).toHaveClass(pillClass);
+      expect(pill.querySelector('[aria-hidden="true"]')).toHaveClass(dotClass);
+    },
+  );
 
-    rerender(<StatusBadge variant="order" status="payment_failed" />);
-    expect(screen.getByText(/payment failed/i)).toBeInTheDocument();
+  it('hides the dot when dot is false', () => {
+    render(<StatusBadge variant="info" label="No dot" dot={false} />);
 
-    rerender(<StatusBadge variant="order" status="confirmed" />);
-    expect(screen.getByText(/confirmed/i)).toBeInTheDocument();
+    expect(pillOf('No dot').querySelector('[aria-hidden="true"]')).toBeNull();
   });
 
-  it('renders product statuses correctly', () => {
-    const { rerender } = render(<StatusBadge variant="product" isActive={true} />);
-    expect(screen.getByText('Active')).toBeInTheDocument();
-    expect(screen.getByText('Active').parentElement).toHaveClass('bg-tint-1');
-
-    rerender(<StatusBadge variant="product" isActive={false} />);
-    expect(screen.getByText('Inactive')).toBeInTheDocument();
-    expect(screen.getByText('Inactive').parentElement).toHaveClass(
-      'bg-secondary',
+  it('lets a feature override the dot color', () => {
+    render(
+      <StatusBadge
+        variant="positive"
+        label="Custom"
+        dotClassName="bg-chart-2"
+      />,
     );
+
+    const dot = pillOf('Custom').querySelector('[aria-hidden="true"]');
+    expect(dot).toHaveClass('bg-chart-2');
+    expect(dot).not.toHaveClass('bg-positive');
   });
 
-  it('renders inventory statuses correctly', () => {
-    const { rerender } = render(
-      <StatusBadge
-        variant="inventory"
-        availableQuantity={0}
-        lowStockThreshold={5}
-      />,
-    );
-    expect(screen.getByText('Critical')).toBeInTheDocument();
+  it('merges a caller className onto the pill', () => {
+    render(<StatusBadge variant="neutral" label="Wide" className="shrink-0" />);
 
-    rerender(
-      <StatusBadge
-        variant="inventory"
-        availableQuantity={3}
-        lowStockThreshold={5}
-      />,
-    );
-    expect(screen.getByText('Low stock')).toBeInTheDocument();
-
-    rerender(
-      <StatusBadge
-        variant="inventory"
-        availableQuantity={20}
-        lowStockThreshold={5}
-      />,
-    );
-    expect(screen.getByText('Healthy')).toBeInTheDocument();
+    expect(pillOf('Wide')).toHaveClass('shrink-0', 'bg-secondary');
   });
 });

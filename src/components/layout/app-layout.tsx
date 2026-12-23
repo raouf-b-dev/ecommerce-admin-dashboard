@@ -19,7 +19,22 @@ const HostedDemoBanner =
     ? lazy(() => import('@/lib/demo/hosted-demo-banner'))
     : null;
 
-export function AppLayout() {
+export type AppLayoutLabels = {
+  skipToMain: string;
+  loadingPage: string;
+};
+
+export const DEFAULT_APP_LAYOUT_LABELS: AppLayoutLabels = {
+  skipToMain: 'Skip to main content',
+  loadingPage: 'Loading page...',
+};
+
+type AppLayoutProps = {
+  labels?: Partial<AppLayoutLabels>;
+};
+
+export function AppLayout({ labels }: AppLayoutProps = {}) {
+  const text = { ...DEFAULT_APP_LAYOUT_LABELS, ...labels };
   const mockMode = isMockMode();
   const demoMode = isDemoMode();
 
@@ -27,9 +42,9 @@ export function AppLayout() {
     <div className="grid h-screen overflow-hidden grid-cols-1 lg:grid-cols-[260px_1fr]">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+        className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:outline-hidden focus:ring-2 focus:ring-ring"
       >
-        Skip to main content
+        {text.skipToMain}
       </a>
       <FocusOnRouteChange targetId="main" />
       <AppSidebar className="hidden lg:flex" />
@@ -52,10 +67,10 @@ export function AppLayout() {
         <main
           id="main"
           tabIndex={-1}
-          className="flex-1 min-w-0 overflow-y-auto px-6 py-8 outline-none"
+          className="flex-1 min-w-0 overflow-y-auto px-6 py-8 outline-hidden"
         >
           <RouteErrorBoundary>
-            <Suspense fallback={<QueryLoading>Loading page…</QueryLoading>}>
+            <Suspense fallback={<QueryLoading>{text.loadingPage}</QueryLoading>}>
               <Outlet />
             </Suspense>
           </RouteErrorBoundary>
