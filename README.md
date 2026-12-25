@@ -32,7 +32,7 @@ Sign-in accounts for a local run: [platform README](https://github.com/raouf-b-d
 
 ## Quick start
 
-Supports Node.js 24 or newer (recommended: `.nvmrc`, currently 26) with npm 12 (pinned in `package.json` `devEngines.packageManager`; install it with `npm install -g npm@12.2.1`).
+Supports Node.js 24 or newer (recommended: `.nvmrc`, currently 26) with npm 11 or newer.
 
 ```bash
 git clone https://github.com/raouf-b-dev/ecommerce-admin-dashboard.git
