@@ -4,6 +4,16 @@ import { failureExcerpt } from '@raouf-b-dev/agent-kit/output';
 import { selectVitestCommands } from './agent-plan.mjs';
 
 describe('admin planner', () => {
+  it('runs the whole suite on a wide diff', () => {
+    const files = Array.from({ length: 31 }, (_, i) => `src/features/x/file-${i}.ts`);
+    const plan = selectVitestCommands(files, files, 'admin');
+    assert.equal(plan.wide, true);
+    assert.deepEqual(
+      plan.commands.map(([label]) => label),
+      ['unit tests (all)', 'typecheck', 'lint'],
+    );
+  });
+
   it('does not run format or the architecture suite', () => {
     const file = 'src/features/orders/core/domain/order.ts';
     const plan = selectVitestCommands([file], [file], 'admin');
