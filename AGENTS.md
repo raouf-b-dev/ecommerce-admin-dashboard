@@ -1,6 +1,6 @@
 # ecommerce-admin-dashboard
 
-Operator SPA for `ecommerce-store-api`. Vite, React 19, TypeScript (strict), React Router data router, TanStack Query and Table, React Hook Form + Zod, Tailwind v4 (OKLCH tokens in `src/index.css`) + shadcn-style primitives, `openapi-fetch` client. Vitest + Testing Library, Playwright. Node.js 24 or newer (recommended: `.nvmrc`, currently 26). npm is pinned to 12.2.1 through `devEngines.packageManager` in `package.json` because no Node release bundles npm 12 yet; another npm version fails with `EBADDEVENGINES`, so run `npm install -g npm@12.2.1` first. Never use abbreviated or unknown npm flags (npm 12 rejects them).
+Operator SPA for `ecommerce-store-api`. Vite, React 19, TypeScript (strict), React Router data router, TanStack Query and Table, React Hook Form + Zod, Tailwind v4 (OKLCH tokens in `src/index.css`) + shadcn-style primitives, `openapi-fetch` client. Vitest + Testing Library, Playwright. Node.js 24 or newer (recommended: `.nvmrc`, currently 26). npm 11 or newer works locally; CI and the Dockerfile install npm 12.2.1 from `devEngines.packageManager` in `package.json`, because no Node release bundles npm 12 yet. Never use abbreviated or unknown npm flags (npm 12 rejects them).
 
 ## Verify
 
